@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  
+  --color-primary-deep: #0F2C59;
+  --color-primary-light: #EEF4F8;
+  --color-accent-gold: #cda052;
+  --color-accent-crimson: #8C1D40;
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-[#FAF9F6] text-slate-800 antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6, .font-serif {
+    @apply font-serif;
+  }
+}
+
+/* Custom scrollbar and subtle transitions */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ── Form Button Utilities ─────────────────────────────────── */
+.btn-primary {
+    @apply flex items-center gap-2 bg-primary-deep hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-semibold px-6 py-2.5 rounded-xl transition shadow-sm;
+}
+
+.btn-secondary {
+    @apply flex items-center gap-2 text-sm font-semibold text-slate-600 border border-slate-200 hover:border-slate-300 hover:bg-slate-50 px-5 py-2.5 rounded-xl transition;
+}
+
+.btn-danger {
+    @apply flex items-center gap-2 text-sm font-semibold text-accent-crimson border border-rose-100 hover:bg-accent-crimson hover:text-white px-5 py-2.5 rounded-xl transition;
+}
